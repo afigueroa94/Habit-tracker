@@ -1,103 +1,140 @@
 body{
-        background-image: url("https://wallpapers.com/images/hd/cute-white-aesthetic-of-a-common-daisy-pty14h6b6yr4n9lc.jpg");
-        background-size: cover;
-        background-blend-mode: lighten;
-        text-align: center;
-        font-family: "Sageffine", sans-serif;
-        font-size: 40px;
-    }
+    background-image: url("https://wallpapers.com/images/hd/cute-white-aesthetic-of-a-common-daisy-pty14h6b6yr4n9lc.jpg");
+    background-size: cover;
+    background-blend-mode: lighten;
+    text-align: center;
+    font-family: "Sageffine", sans-serif;
+    font-size: 40px;
+}
 
-    #title {
-        padding-top: 100px;
-        line-height: 10px;
-    }
+#title {
+    padding-top: 100px;
+    line-height: 10px;
+}
 
-    #subtitle {
-        opacity: 0.7;
-        font-size: 30px;
-        margin-bottom: 20px;
-    }
+#subtitle {
+    opacity: 0.7;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
 
-    #calendarContainer {
-        display: flex;
-        justify-content: center;
-    }
+#calendarContainer {
+    display: flex;
+    justify-content: center;
+}
 
-    #calendarDiv {
-        background-color: rgb(255, 255, 255);
-        border-radius: 10px 10px 20px 20px;
-        margin: auto;
-        align-content: center;
-        text-align: center;
-    }
+#calendarDiv {
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px 10px 20px 20px;
+    margin: auto;
+    align-content: center;
+    text-align: center;
+}
 
-    #calendarHeading {
-        display: flex;
-        justify-content: space-between;
-        border-radius: 10px 10px 0px 0px;
-        border: 2px solid black;
-        padding: 0px 20px;
-        font-size: 30px;
-        background-color: rgb(204, 183, 186);
-        line-height: 0px;
-    }
+#calendarHeading {
+    display: flex;
+    justify-content: space-between;
+    border-radius: 10px 10px 0px 0px;
+    border: 2px solid black;
+    padding: 0px 20px;
+    font-size: 30px;
+    background-color: rgb(204, 183, 186);
+    line-height: 0px;
+}
 
-    #calendarContent {
-        padding: 20px;
-        border: 2px solid black;
-    }
+#calendarContent {
+    padding: 20px;
+    border: 2px solid black;
+}
 
-    .days {
-        display: flex;
-    }
+.days {
+    display: flex;
+}
 
-    .day {
-        width: 50px;
-        margin: 3px;
-        padding: 10px;
-        font-size: 30px;
-        text-align: center;
-        border-radius: 20px;
-        background-color: rgb(232, 207, 211);
-        /* border: 2px solid black; */
-        cursor: pointer;
-    }
-
-
-    #addHabitButton {
-        font-family: "Sageffine", sans-serif;
-        font-size: 25px;
-        padding: 5px 10px;
-        margin: 10px;
-        border-radius: 10px;
-        background-color: white;
-        cursor: pointer;
-        box-shadow: 0 5px #999;
-    }
+.day {
+    width: 50px;       /* Width of the box */
+    height: 50px;      /* Height of the box */
+    margin: 4px;       /* Space around the box */
+    line-height: 52px; /* Centers text vertically */
+    text-align: center;
+    background-color: rgb(232, 207, 211);
+    color: black !important;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-block; /* Crucial: keeps padding inside the 52px */
+}
 
 
-    #resetButton {
-        font-family: "Sageffine", sans-serif;
-        font-size: 20px;
-        padding: 5px 10px;
-        margin: 20px;
-        border-radius: 10px;
-        background-color: white;
-        cursor: pointer;
-        box-shadow: 0 5px #999;
-    }
+#addHabitButton {
+    font-family: "Sageffine", sans-serif;
+    font-size: 25px;
+    padding: 5px 10px;
+    margin: 10px;
+    border-radius: 10px;
+    background-color: white;
+    cursor: pointer;
+    box-shadow: 0 5px #999;
+}
 
-    .button:active {
-        background-color: #f1dfe8;
-        box-shadow: 0 2px #666;
-        transform: translateY(8px);
-    }
 
-    .today {
-        background-color: black;
-    }
+#resetButton {
+    font-family: "Sageffine", sans-serif;
+    font-size: 20px;
+    padding: 5px 10px;
+    margin: 20px;
+    border-radius: 10px;
+    background-color: white;
+    cursor: pointer;
+    box-shadow: 0 5px #999;
+}
 
-    .calendar-day.is-today {
-        background-color: black;
-        border: 2px solid black;
-    }
+.button:active {
+    background-color: #f1dfe8;
+    box-shadow: 0 2px #666;
+    transform: translateY(8px);
+}
+
+.today {
+    border: 3px solid black !important;
+    background-color: white !important;
+    color: black !important;
+}
+
+.calendar-day.is-today {
+    background-color: black;
+    border: 2px solid black;
+}
+
+.week-headers {
+    display: flex;
+    width: 420px;      /* Must match #daysGrid width */
+    margin: 0 auto;
+    justify-content: flex-start;
+}
+
+.day-header {
+    width: 52px;       /* Must match .day width */
+    margin: 4px;       /* Must match .day margin */
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#daysGrid {
+    display: flex;
+    flex-wrap: wrap; 
+    width: 420px;       /* 7 days * 60px exactly */
+    margin: 0 auto;    
+    justify-content: flex-start;
+    min-height: 300px;
+}
+
+.hidden {
+    visibility: hidden !important;
+    background: none !important;
+    border: none !important;
+    pointer-events: none;
+}
+
+.completed {
+    background-color: green
+}

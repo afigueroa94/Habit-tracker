@@ -1,100 +1,81 @@
-/* GET THE DATE */
-    var date = new Date(); // create an instance of a date object
-    console.log(date); // print the date to the console
-    
-    /* EXTRACT THE CURRENT DATE INFO */
-    var currentMonth = date.getMonth();
-    var currentDay = date.getDay();
-    var currentDate = date.getDate();
-    var currentYear = date.getFullYear();
+/* 1. INITIAL DATA & DATE INFO */
+const date = new Date();
+const currentMonth = date.getMonth();
+const currentDate = date.getDate();
+const currentYear = date.getFullYear();
 
-    console.log("The current month is " + currentMonth);
-    console.log("The current weekday is " + currentDay);
-    console.log("The current  date is " + currentDate);
-    console.log("The current year is " + currentYear);
+const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+];
 
-    /* IMPORTANT DATE INFO */
-    var months = [
-        "January", //0
-        "February", //1
-        "March", //2
-        "April", //3
-        "May", //4
-        "June", //5
-        "July", //6
-        "August", //7
-        "September", //8
-        "October", //9
-        "November", //10
-        "December" //11
-    ];
+/* 2. UPDATE UI HEADERS */
+const title = document.getElementById("title");
+if (title) title.innerHTML = months[currentMonth];
 
-    /* SET CORRECT MONTH */
-    var title = document.getElementById("title");
-    title.innerHTML = months[currentMonth];
-
-    /* UPDATE CALENDAR INFO */ 
-    var habitTitle = document.getElementById("addHabitButton");
+const addHabitButton = document.getElementById("addHabitButton");
+if (addHabitButton) {
     addHabitButton.onclick = function () {
-
-        //ask  question & save answer to "habits"
-        let habits = prompt("What's your habit?", addHabitButton.innerHTML);
-        if(habits.length == 0 ) { // if they didnt type anything
-            addHabitButton.innerHTML = "Click to set your habit";
-        }else{ //update the habit to show what they typed
-            //addHabitButton.innerHTML = habits;
+        let habit = prompt("What's your habit?", "Exercise");
+        if (habit) {
+            addHabitButton.innerHTML = habit;
         }
+    };
+}
+
+/* 3. CALENDAR GENERATION FUNCTION */
+function renderCalendar() {
+    const daysGrid = document.getElementById("daysGrid");
+    if (!daysGrid) return;
+
+    daysGrid.innerHTML = ""; // Clear existing boxes
+
+    const date = new Date();
+    const currentMonth = date.getMonth();
+    const currentYear = date.getFullYear();
+    const currentDate = date.getDate();
+
+    // Calculate alignment (0 = Sun, 1 = Mon, etc.)
+    const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+    // Calculate total days in current month
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+    // A. Create Empty Spacers (for alignment)
+    for (let i = 0; i < firstDayIndex; i++) {
+        const spacer = document.createElement("div");
+        spacer.classList.add("day", "hidden"); // Invisible but takes up space
+        daysGrid.appendChild(spacer);
     }
 
-    /* SET TOTAL DAYS */
-    var daysInTheMonthList = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    var daysInThisMonth = daysInTheMonthList[currentMonth];
+    // B. Create Actual Numbered Days
+    for (let i = 1; i <= daysInMonth; i++) {
+        const dayDiv = document.createElement("div");
+        dayDiv.classList.add("day");
+        dayDiv.innerText = i;
+        dayDiv.id = "day-" + i;
 
-    var daysCompleted = 0;
-    var totalDays = document.getElementById("totalDays");
-
-    /* SET CALENDAR DAYS */
-    var dayCount = 1;
-    var rowCount = 0;
-    var startDay = new Date(currentYear, currentMonth, 1).getDay();
-    
-
-    var days = document.getElementsByClassName("day");
-
-    for (var i=0; i < days.length; i++) {
-        var day = days[rowCount].getElementsByClassName("day");
-        for (var j=0; j < day.length; j++) {
-            if (calendarCell < startDay) {
-                days[j].innerHTML = "";
-                days[j].style.backgroundColor = "white";
-            }
-            else if (dayCount <= daysInThisMonth) {
-                days[j].innerHTML = dayCount;
-                days[j].id = "day" + dayCount;
-
-                if (dayCount === currentDate) {
-                    days[j].style.border = "2px solid black";
-                }
-
-                dayCount++;
-            }
-            else {
-                days[j].innerHTML = "";
-                days[j].style.backgroundColor = "white";
-            }
-
-            calendarCell++;
+        // HIGHLIGHT TODAY
+        if (i === currentDate) {
+            dayDiv.classList.add("today");
         }
-    }
 
-    function highlightCurrentDay() {
-        const today = new Date();
-        const currentDayOfMonth = today.getDate();
-        const dayElementId = "day-${currentDayOfMonth}";
-        const todayElement = document.getElementById(dayElementId);
-        if (todayElement) {
-            todayElement.classList.add("is-today");
-        }
-    }
+        // CLICK TOGGLE (Completed state)
+        dayDiv.addEventListener("click", function() {
+            dayDiv.classList.toggle("completed");
+        });
 
-    window.onload = highlightCurrentDay;
+        daysGrid.appendChild(dayDiv);
+    }
+}
+
+/* 4. RUN ON LOAD */
+window.onload = renderCalendar;
+
+/* 5. RESET BUTTON LOGIC */
+const resetButton = document.getElementById("resetButton");
+if (resetButton) {
+    resetButton.onclick = function() {
+        const allDays = document.querySelectorAll('.day');
+        allDays.forEach(day => day.classList.remove('completed'));
+    };
+}
