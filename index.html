@@ -11,13 +11,17 @@
 </head>
 <body>
     <!-- TITLE AND SUBTITLE -->
-    <h1 id="title">Month</h1>
+    <div class="month-controls">
+        <button id="prevMonth">&lt;</button>
+        <h1 id="title">Month</h1>
+        <button id="nextMonth">&gt;</button>
+    </div>
     <h2 id="subtitle">Monthly Habit Tracker</h2>
 
     <div id="calendarContainer">
         <div id="calendarDiv">
             <div id="calendarHeading">
-                <button id="addHabitButton">Add Habit</button>
+                <p>Monthly Goals</p>
             </div>
             
             <div id="calendarContent">
@@ -31,17 +35,31 @@
                         <div class="day-header">Fri</div>
                         <div class="day-header">Sat</div>
                     </div>
+                    
+                    <div id="daysGrid"><!-- The dialog element, hidden by default -->
 
-                    <div id="daysGrid"></div>
+
+</div>
                 </div>
             </div>
         </div>
     </div>
+    <dialog id="habit-modal">
+  <form method="dialog">
+    <h3 id="modal-date-title">Day notes</h3>
+    <textarea id="agenda-input" placeholder="Notes for today..."></textarea>
     
-    <button id="resetButton">Reset Button</button>
-
+    <div class="modal-buttons">
+      <button type="button" id="delete-btn" style="background-color: #ffcccb; border: 1px solid red;">Delete</button> 
+      <button type="button" id="close-btn">Cancel</button>
+      <button type="submit" id="save-btn">Save notes</button>
+    </div>
+  </form>
+</dialog>
+    
+    <button id="resetButton">Reset Calendar</button>
     <script src="habitTracker.js"></script>
+        
 
 </body>
-<script src="habitTracker.js"></script>
 </html>
